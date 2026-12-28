@@ -878,25 +878,28 @@ watch(showCalendarPlantForm, async (val) => {
 
               <div class="row g-3 mb-4">
                 <div class="col-12">
-                  <label class="form-label small fw-semibold text-success mb-1">🌱 Siembra — meses para sembrar la semilla directamente en tierra</label>
-                  <div class="d-flex flex-wrap gap-1">
+                  <span id="months-sowing" class="d-block form-label small fw-semibold text-success mb-1">🌱 Siembra — meses para sembrar la semilla directamente en tierra</span>
+                  <div class="d-flex flex-wrap gap-1" role="group" aria-labelledby="months-sowing">
                     <button v-for="(name, i) in MONTHS" :key="`sow-${i}`" type="button"
+                      :aria-pressed="calendarPlantForm.sewingMonths.includes(i+1)"
                       :class="`btn btn-sm ${calendarPlantForm.sewingMonths.includes(i+1) ? 'btn-success' : 'btn-outline-success'}`"
                       @click="toggleMonth(calendarPlantForm.sewingMonths, i+1)">{{ name }}</button>
                   </div>
                 </div>
                 <div class="col-12">
-                  <label class="form-label small fw-semibold text-warning mb-1">🌿 Trasplante — meses para mover plántulas al lugar definitivo</label>
-                  <div class="d-flex flex-wrap gap-1">
+                  <span id="months-transplant" class="d-block form-label small fw-semibold text-warning mb-1">🌿 Trasplante — meses para mover plántulas al lugar definitivo</span>
+                  <div class="d-flex flex-wrap gap-1" role="group" aria-labelledby="months-transplant">
                     <button v-for="(name, i) in MONTHS" :key="`trans-${i}`" type="button"
+                      :aria-pressed="calendarPlantForm.transplantMonths.includes(i+1)"
                       :class="`btn btn-sm ${calendarPlantForm.transplantMonths.includes(i+1) ? 'btn-warning' : 'btn-outline-warning'}`"
                       @click="toggleMonth(calendarPlantForm.transplantMonths, i+1)">{{ name }}</button>
                   </div>
                 </div>
                 <div class="col-12">
-                  <label class="form-label small fw-semibold mb-1" style="color:var(--harvest-600)">🌾 Cosecha — meses en los que se puede recolectar el fruto</label>
-                  <div class="d-flex flex-wrap gap-1">
+                  <span id="months-harvest" class="d-block form-label small fw-semibold mb-1" style="color:var(--harvest-600)">🌾 Cosecha — meses en los que se puede recolectar el fruto</span>
+                  <div class="d-flex flex-wrap gap-1" role="group" aria-labelledby="months-harvest">
                     <button v-for="(name, i) in MONTHS" :key="`harv-${i}`" type="button"
+                      :aria-pressed="calendarPlantForm.harvestMonths.includes(i+1)"
                       :class="`btn btn-sm ${calendarPlantForm.harvestMonths.includes(i+1) ? 'text-white' : 'btn-outline-warning'}`"
                       :style="calendarPlantForm.harvestMonths.includes(i+1) ? 'background-color:var(--harvest-600);border-color:var(--harvest-600)' : ''"
                       @click="toggleMonth(calendarPlantForm.harvestMonths, i+1)">{{ name }}</button>

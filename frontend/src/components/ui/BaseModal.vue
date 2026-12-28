@@ -55,6 +55,8 @@ const sizeClass = {
 </script>
 
 <template>
+  <!-- El clic en el fondo solo es un atajo de ratón: con teclado se cierra con Escape (onKeydown) o con el botón Cerrar -->
+  <!-- eslint-disable vuejs-accessibility/click-events-have-key-events, vuejs-accessibility/no-static-element-interactions -->
   <Teleport to="body">
     <Transition name="hv-modal">
       <div
