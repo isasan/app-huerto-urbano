@@ -107,6 +107,13 @@ const sizeClass = {
   /* Bootstrap define estos vars en .modal; sin ellos .modal-dialog pierde su max-width */
   --bs-modal-width: 500px;
   --bs-modal-margin: 1.75rem;
+  /* Espaciado interior: sin estas vars, cabecera, cuerpo y pie quedan sin márgenes */
+  --bs-modal-padding: 1rem;
+  --bs-modal-header-padding-x: 1rem;
+  --bs-modal-header-padding-y: 1rem;
+  --bs-modal-header-padding: 1rem 1rem;
+  --bs-modal-title-line-height: 1.5;
+  --bs-modal-footer-gap: 0.5rem;
   position: fixed;
   inset: 0;
   z-index: 1055;
