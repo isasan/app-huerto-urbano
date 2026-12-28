@@ -16,6 +16,7 @@ const navItems = [
     <!-- Decorative leaf -->
     <div class="sidebar-accent" aria-hidden="true"></div>
 
+    <!-- eslint-disable vuejs-accessibility/no-redundant-roles -- Safari con VoiceOver no anuncia como lista las que no tienen viñetas -->
     <ul class="sidebar-nav" role="list">
       <li v-for="item in navItems" :key="item.to" role="listitem">
         <RouterLink
@@ -42,6 +43,7 @@ const navItems = [
         </RouterLink>
       </li>
     </ul>
+    <!-- eslint-enable vuejs-accessibility/no-redundant-roles -->
 
     <!-- Decorative bottom -->
     <div class="sidebar-bottom" aria-hidden="true">

@@ -37,6 +37,7 @@ function logout() {
 
       <!-- Collapsible section: only mobile nav links -->
       <div class="collapse navbar-collapse" id="navMenu">
+        <!-- eslint-disable vuejs-accessibility/no-redundant-roles -- Safari con VoiceOver no anuncia como lista las que no tienen viñetas -->
         <ul class="mobile-nav d-md-none" role="list">
           <li>
             <RouterLink class="mobile-link" to="/dashboard" data-bs-toggle="collapse" data-bs-target="#navMenu">
@@ -70,6 +71,7 @@ function logout() {
           </li>
           <li class="mobile-divider" aria-hidden="true"></li>
         </ul>
+        <!-- eslint-enable vuejs-accessibility/no-redundant-roles -->
       </div>
 
       <!-- Always-visible right side: theme toggle + admin badge + user dropdown -->
