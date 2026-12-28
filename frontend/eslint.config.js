@@ -23,7 +23,8 @@ export default [
       'vuejs-accessibility/form-control-has-label': 'warn',
       'vuejs-accessibility/heading-has-content': 'warn',
       'vuejs-accessibility/interactive-supports-focus': 'warn',
-      'vuejs-accessibility/label-has-for': 'warn',
+      // Vale con `for` o con el campo anidado; por defecto la regla exige ambos
+      'vuejs-accessibility/label-has-for': ['warn', { required: { some: ['nesting', 'id'] } }],
       'vuejs-accessibility/media-has-caption': 'warn',
       'vuejs-accessibility/mouse-events-have-key-events': 'warn',
       'vuejs-accessibility/no-access-key': 'warn',

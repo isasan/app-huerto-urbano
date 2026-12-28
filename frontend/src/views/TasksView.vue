@@ -244,12 +244,12 @@ async function deleteTask(id) {
       <form @submit.prevent="handleSave">
         <div class="row g-3">
           <div class="col-md-6">
-            <label class="form-label">Título <span class="text-danger">*</span></label>
-            <input v-model="form.title" class="form-control" required />
+            <label class="form-label" for="task-title">Título <span class="text-danger">*</span></label>
+            <input id="task-title" v-model="form.title" class="form-control" required />
           </div>
           <div class="col-md-3">
-            <label class="form-label">Tipo <span class="text-danger">*</span></label>
-            <select v-model="form.type" class="form-select">
+            <label class="form-label" for="task-type">Tipo <span class="text-danger">*</span></label>
+            <select id="task-type" v-model="form.type" class="form-select">
               <option value="RIEGO">💧 Riego</option>
               <option value="FERTILIZAR">🌱 Fertilizar</option>
               <option value="PODAR">✂️ Podar</option>
@@ -258,18 +258,18 @@ async function deleteTask(id) {
             </select>
           </div>
           <div class="col-md-3">
-            <label class="form-label">Fecha límite</label>
-            <input v-model="form.dueDate" type="date" class="form-control" />
+            <label class="form-label" for="task-due-date">Fecha límite</label>
+            <input id="task-due-date" v-model="form.dueDate" type="date" class="form-control" />
           </div>
           <div class="col-md-6">
-            <label class="form-label">Huerto <span class="text-danger">*</span></label>
-            <select v-model.number="form.gardenId" class="form-select" required>
+            <label class="form-label" for="task-garden">Huerto <span class="text-danger">*</span></label>
+            <select id="task-garden" v-model.number="form.gardenId" class="form-select" required>
               <option v-for="g in gardens" :key="g.id" :value="g.id">{{ g.name }}</option>
             </select>
           </div>
           <div class="col-md-6">
-            <label class="form-label">Notas</label>
-            <input v-model="form.notes" class="form-control" />
+            <label class="form-label" for="task-notes">Notas</label>
+            <input id="task-notes" v-model="form.notes" class="form-control" />
           </div>
         </div>
         <div class="d-flex gap-2 mt-3 justify-content-end">
